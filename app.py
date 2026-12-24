@@ -202,7 +202,7 @@ def wifi_result(mode="demo", lan=True):
                 "recommendations": ["Enable WiFi and location permission for your terminal",
                                     "Linux: install NetworkManager (nmcli); Windows: netsh is built in"]}
     else:
-        networks, demo = wifi_audit.demo_networks(), True
+        networks, demo = [{"ssid": "HomeNet", "security": "WPA3", "signal": 82, "channel": 6}, {"ssid": "HomeNet-5G", "security": "WPA2", "signal": 64, "channel": 44}, {"ssid": "GuestOpen", "security": "OPEN", "signal": 41, "channel": 1}], True
     rows = []
     for n in networks:
         sec = str(n.get("security", "?"))
