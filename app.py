@@ -202,7 +202,7 @@ def wifi_result(mode="demo", lan=True):
                 "recommendations": ["Enable WiFi and location permission for your terminal",
                                     "Linux: install NetworkManager (nmcli); Windows: netsh is built in"]}
     else:
-        networks, demo = list(wifi_audit.DEMO_NETWORKS), True
+        networks, demo = wifi_audit.demo_networks(), True
     rows = []
     for n in networks:
         sec = str(n.get("security", "?"))
@@ -212,7 +212,7 @@ def wifi_result(mode="demo", lan=True):
                      "risk": risk})
     tips = []
     try:
-        tips = list(wifi_audit.hardening_tips(networks))
+        tips = list(wifi_audit.HARDENING)
     except Exception:
         pass
     if lan:
